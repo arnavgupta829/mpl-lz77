@@ -49,3 +49,18 @@ We used 10 MB and 50 MB prefixes of files from the Pizza&Chili corpus
     gunzip -c english.50MB.gz    | head -c 10000000 > english.10MB
     gunzip -c dna.50MB.gz        | head -c 10000000 > dna.10MB
     gunzip -c einstein.de.txt.gz | head -c 10000000 > einstein.10MB
+    gunzip -c english.50MB.gz    | head -c 50000000 > english.50MB
+    gunzip -c dna.50MB.gz        | head -c 50000000 > dna.50MB
+    gunzip -c einstein.de.txt.gz | head -c 50000000 > einstein.50MB
+
+To run on the full files instead, unpack them without `head`:
+
+    gunzip -c english.50MB.gz    > english.full
+    gunzip -c dna.50MB.gz        > dna.full
+    gunzip -c einstein.de.txt.gz > einstein.full
+
+and pass them with `-input`, for example `-input inputs/einstein.full`. The
+full files are 52.4 MB (english, dna) and 92.8 MB (einstein). `lz77-par` needs
+about 185 bytes of memory per input byte (about 9.3 GB for 50 MB, so about
+10 GB for english/dna and 17 GB for einstein in full); `lz77-seq` and
+`lz77-chunk` need less than half of that.
