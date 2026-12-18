@@ -1,0 +1,13 @@
+$(SML_LIB)/basis/basis.mlb
+lib/github.com/mpllang/mpllib/sources.mpl.mlb
+
+compressor.sig.sml
+sizemodel.sml
+lz77common.sml
+sais.sml
+dc3.sml
+suffixarray.sml
+lz77seq.sml
+lz77par.sml
+chunked.sml
+main.sml
